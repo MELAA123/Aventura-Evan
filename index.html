@@ -40,49 +40,48 @@ h1{margin:0;font-size:clamp(26px,6vw,40px)}.hero p{margin:6px 0 0}.stats{display
 <div class="skyline"><span>☁️</span><span>☀️</span><span>☁️</span><span>🐑</span><span>🌲</span><span>🟩</span></div></header>
 <section class="panel"><div class="worldname" id="worldname">🌳 MUNDO 1: PRADERA</div><b id="progressText">Misión 1 · Ejercicio 1</b><div class="bar"><div class="fill" id="progress"></div></div><div class="path"><span>🏡</span><div class="dots" id="dots"></div><span>⛏️</span><span>🏰</span></div><div class="xpbar"><span>XP</span><div><i id="xpfill"></i></div></div></section>
 <nav class="levels"><button class="lvl active" data-l="0">🌳 Pradera<small><br>Mundo 1</small></button><button class="lvl" data-l="1" disabled>🏜️ Desierto<small><br>Mundo 2</small></button><button class="lvl" data-l="2" disabled>🌋 Nether<small><br>Mundo 3</small></button><button class="lvl" data-l="3" disabled>💎 End<small><br>Mundo 4</small></button></nav>
-<main class="game"><div class="mission">📜 MISIÓN DEL BLOQUE</div><div class="kicker" id="kind"></div><div class="q" id="question"></div><p class="hint">✏️ Resuelve en tu cuaderno para ganar XP y diamantes.</p>
+<main class="game"><div class="mission">📜 MISIÓN DEL BLOQUE · ¡SIN PRISA!</div><div class="kicker" id="kind"></div><div class="q" id="question"></div><p class="hint">✏️ Resuelve en tu cuaderno para ganar XP y diamantes.</p>
 <div class="modes"><button id="typeBtn" class="sel">Escribir</button><button id="choiceBtn">Seleccionar</button></div>
 <div class="entry" id="entry"><input id="answer" type="number" inputmode="numeric" placeholder="Respuesta"><button class="action" id="check">Comprobar</button></div>
 <div class="choices hidden" id="choices"></div><div class="feedback" id="feedback" aria-live="polite"></div>
 <button class="action secondary hidden" id="next">Siguiente ejercicio →</button></main>
 <div class="hotbar"><div class="slot selected">⛏️<small>Pico</small></div><div class="slot">🪵<small>Madera</small></div><div class="slot">🧱<small>Bloque</small></div><div class="slot">💎<small>Diamante</small></div><div class="slot">🍎<small>Comida</small></div><div class="slot">🗡️<small>Espada</small></div></div><div class="footer">🎮 CONSEJO: cada respuesta correcta te acerca al portal. ¡No te rindas, jugador!</div></div>
-<div class="overlay hidden" id="creeperBox"><div class="popup"><div class="creeper"></div><div class="boom">💥 BOOOOM 💥</div><h2>¡Cuidado, Evan!</h2><p>El Creeper explotó porque hubo 5 ejercicios incorrectos en este nivel.</p><p>¡Puedes volver a intentarlo! 💪</p><button class="action" id="retry">Reintentar nivel</button></div></div>
+<div class="overlay hidden" id="creeperBox"><div class="popup"><div class="creeper"></div><div class="boom">💥 BOOOOM 💥</div><h2>¡Cuidado, Evan!</h2><p>¡El Creeper hizo BOOM! Llegaste a la mitad de respuestas incorrectas de este mundo.</p><p>No pasa nada: revisa tus operaciones y vuelve a intentarlo. ¡Tú puedes! 💚</p><button class="action" id="retry">Reintentar nivel</button></div></div>
 <div class="overlay hidden" id="winBox"><div class="popup"><div style="font-size:65px">💎🏆💎</div><h1 style="color:#3157a4">¡FELICIDADES EVAN!</h1><p>🏰 ¡Conquistaste todos los mundos de Minecraft!</p><p>¡Completaste los cuatro niveles!</p><button class="action" id="restart">Jugar otra vez</button></div></div>
 <script>
 const $=id=>document.getElementById(id);
 const q=(text,ans,kind)=>({text,ans,kind});
 const levels=[
- {name:"Sumandos que faltan",items:[
- q("5 + □ = 14",9,"Completa el sumando"),q("8 + □ = 14",6,"Completa el sumando"),q("2 + □ = 14",12,"Completa el sumando"),
- q("□ + 7 = 14",7,"Completa el sumando"),q("□ + 9 = 14",5,"Completa el sumando"),q("□ + 4 = 14",10,"Completa el sumando"),
- q("5 + □ = 12",7,"Completa el sumando"),q("□ + 8 = 11",3,"Completa el sumando"),q("3 + □ = 14",11,"Completa el sumando"),
- q("□ + 7 = 13",6,"Completa el sumando"),q("2 + □ = 10",8,"Completa el sumando"),q("□ + 9 = 13",4,"Completa el sumando"),
- q("4 + □ = 10",6,"Completa el sumando"),q("□ + 6 = 14",8,"Completa el sumando"),q("1 + □ = 12",11,"Completa el sumando"),
- q("3 + □ = 15",12,"Completa el sumando"),q("9 + □ = 15",6,"Completa el sumando"),q("4 + □ = 15",11,"Completa el sumando"),
- q("13 + □ = 15",2,"Completa el sumando"),q("14 + □ = 15",1,"Completa el sumando"),q("5 + □ = 15",10,"Completa el sumando"),q("7 + □ = 15",8,"Completa el sumando")]},
- {name:"Patrones y tablas",items:[
- q("6 + □ = 12",6,"Tabla de sumas · regla +6"),q("1 + □ = 7",6,"Tabla de sumas · regla +6"),q("□ + 6 = 10",4,"Tabla de sumas · regla +6"),q("7 + □ = 13",6,"Tabla de sumas · regla +6"),
- q("10 − □ = 5",5,"Tabla de diferencias · regla −5"),q("12 − □ = 7",5,"Tabla de diferencias · regla −5"),q("8 − □ = 3",5,"Tabla de diferencias · regla −5"),q("□ − 5 = 4",9,"Tabla de diferencias · regla −5"),
- q("8 + □ = 14",6,"Tabla de sumas · regla +6"),q("6 + □ = 12",6,"Tabla de sumas · regla +6"),q("5 + □ = 11",6,"Tabla de sumas · regla +6"),q("7 + □ = 13",6,"Tabla de sumas · regla +6"),
- q("12 − □ = 9",3,"Tabla de diferencias · regla −3"),q("14 − □ = 11",3,"Tabla de diferencias · regla −3"),q("10 − □ = 7",3,"Tabla de diferencias · regla −3"),q("3 − □ = 0",3,"Tabla de diferencias · regla −3")]},
- {name:"Operaciones combinadas",items:[
- q("7 + 3 + 1",11,"Suma y resta"),q("4 + 9 − 7",6,"Suma y resta"),q("6 + 4 − 2",8,"Suma y resta"),
- q("11 − 3 + 1",9,"Suma y resta"),q("8 + 6 − 3",11,"Suma y resta"),q("3 + 6 + 2",11,"Suma y resta"),
- q("7 − 3 + 6",10,"Suma y resta"),q("10 − 3 + 7",14,"Suma y resta"),q("9 + 5 − 1",13,"Suma y resta"),
- q("6 + 3 − 4 − 2",3,"Operaciones combinadas"),q("1 + 9 + 4 − 7",7,"Operaciones combinadas"),q("10 − 2 + 3 + 1",12,"Operaciones combinadas"),q("13 − 7 + 3 − 1",8,"Operaciones combinadas"),
- q("3 + 4 − 3",4,"Operaciones combinadas"),q("12 − 4 − 6",2,"Operaciones combinadas"),q("2 + 6 − 7",1,"Operaciones combinadas"),
- q("6 + 6 − 6",6,"Operaciones combinadas"),q("14 − 8 − 2",4,"Operaciones combinadas"),q("7 + 4 − 9",2,"Operaciones combinadas"),
- q("2 + 8 − 4",6,"Operaciones combinadas"),q("5 + 10 − 2",13,"Operaciones combinadas"),q("8 − 3 + 10",15,"Operaciones combinadas"),
- q("2 − 1 + 8",9,"Operaciones combinadas"),q("11 − 6 − 4",1,"Operaciones combinadas"),q("14 − 6 + 5",13,"Operaciones combinadas")]},
- {name:"Números y sumas grandes",items:[
- q("Número anterior a 338",336,"De 2 en 2"),q("Número siguiente a 338",340,"De 2 en 2"),
- q("Número anterior a 825",823,"De 2 en 2"),q("Número siguiente a 825",827,"De 2 en 2"),
- q("Número anterior a 620",618,"De 2 en 2"),q("Número siguiente a 620",622,"De 2 en 2"),
- q("Número anterior a 159",157,"De 2 en 2"),q("Número siguiente a 159",161,"De 2 en 2"),
- q("Número anterior a 100, contando de 50 en 50",50,"De 50 en 50"),q("Número siguiente a 100, contando de 50 en 50",150,"De 50 en 50"),
- q("Número anterior a 250, contando de 50 en 50",200,"De 50 en 50"),q("Número siguiente a 250, contando de 50 en 50",300,"De 50 en 50"),
- q("Número anterior a 800, contando de 50 en 50",750,"De 50 en 50"),q("Número siguiente a 800, contando de 50 en 50",850,"De 50 en 50"),
- q("675 + 136",811,"Suma con llevadas"),q("135 + 789",924,"Suma con llevadas"),q("358 + 245",603,"Suma con llevadas"),q("765 + 167",932,"Suma con llevadas")]},
+ {name:"Pradera · Sumandos",items:[
+ q("5 + □ = 14",9,"Completa el sumando"),
+ q("8 + □ = 14",6,"Completa el sumando"),
+ q("□ + 7 = 14",7,"Completa el sumando"),
+ q("5 + □ = 12",7,"Completa el sumando"),
+ q("□ + 9 = 13",4,"Completa el sumando")
+ ]},
+ {name:"Desierto · Patrones",items:[
+ q("6 + □ = 12",6,"Tabla de sumas · regla +6"),
+ q("1 + □ = 7",6,"Tabla de sumas · regla +6"),
+ q("10 − □ = 5",5,"Tabla de diferencias · regla −5"),
+ q("12 − □ = 7",5,"Tabla de diferencias · regla −5"),
+ q("8 − □ = 3",5,"Tabla de diferencias · regla −5"),
+ q("□ − 5 = 4",9,"Tabla de diferencias · regla −5")
+ ]},
+ {name:"Nether · Operaciones",items:[
+ q("7 + 3 + 1",11,"Suma y resta"),
+ q("4 + 9 − 7",6,"Suma y resta"),
+ q("6 + 4 − 2",8,"Suma y resta"),
+ q("11 − 3 + 1",9,"Suma y resta"),
+ q("8 + 6 − 3",11,"Suma y resta"),
+ q("3 + 6 + 2",11,"Suma y resta")
+ ]},
+ {name:"The End · Gran desafío",items:[
+ q("Número anterior a 338, de 2 en 2",336,"De 2 en 2"),
+ q("Número siguiente a 338, de 2 en 2",340,"De 2 en 2"),
+ q("Número anterior a 100, de 50 en 50",50,"De 50 en 50"),
+ q("Número siguiente a 100, de 50 en 50",150,"De 50 en 50"),
+ q("675 + 136",811,"Suma con llevadas")
+ ]}
 ];
 let s={level:0,index:0,points:0,correct:0,wrong:0,levelWrong:0,unlocked:0,mode:"type",answered:false,missed:false};
 function shuffledCopy(a){return [...a].sort(()=>Math.random()-.5)}
@@ -102,7 +101,7 @@ function render(){
 }
 function makeChoices(){let ans=order[s.level][s.index].ans,vals=new Set([ans]);while(vals.size<4){let v=ans+Math.floor(Math.random()*13)-6;if(v>=0&&v!==ans)vals.add(v)}let arr=[...vals].sort(()=>Math.random()-.5);$("choices").innerHTML="";arr.forEach(v=>{let b=document.createElement("button");b.textContent=v;b.onclick=()=>submit(v);$("choices").appendChild(b)})}
 function mode(m){s.mode=m;$("entry").classList.toggle("hidden",m!=="type");$("choices").classList.toggle("hidden",m!=="choice");$("typeBtn").classList.toggle("sel",m==="type");$("choiceBtn").classList.toggle("sel",m==="choice")}
-function submit(v){if(s.answered||v===""||!Number.isFinite(Number(v)))return;let ans=order[s.level][s.index].ans;if(Number(v)===ans){s.answered=true;s.points+=10;s.correct++;$("feedback").textContent="¡Correcto, Evan! ⭐ +10 puntos";$("feedback").className="feedback good";$("check").disabled=true;$("next").classList.remove("hidden");$("points").textContent=s.points;$("correct").textContent=s.correct;$("lives").textContent="❤️".repeat(Math.max(0,3-Math.min(3,s.levelWrong)));$("xpfill").style.width=(s.points%100)+"%";$("progress").style.width=((s.index+1)/order[s.level].length*100)+"%";$("dots").children[s.index]?.classList.add("done")}else{if(!s.missed){s.wrong++;s.levelWrong++;s.missed=true}$("wrong").textContent=s.wrong;$("feedback").textContent="¡Inténtalo otra vez! Revisa tu cuaderno. 💡";$("feedback").className="feedback bad";if(s.levelWrong>=5)$("creeperBox").classList.remove("hidden")}}
+function submit(v){if(s.answered||v===""||!Number.isFinite(Number(v)))return;let ans=order[s.level][s.index].ans;if(Number(v)===ans){s.answered=true;s.points+=10;s.correct++;$("feedback").textContent="¡Correcto, Evan! ⭐ +10 puntos";$("feedback").className="feedback good";$("check").disabled=true;$("next").classList.remove("hidden");$("points").textContent=s.points;$("correct").textContent=s.correct;$("lives").textContent="❤️".repeat(Math.max(0,3-Math.min(3,s.levelWrong)));$("xpfill").style.width=(s.points%100)+"%";$("progress").style.width=((s.index+1)/order[s.level].length*100)+"%";$("dots").children[s.index]?.classList.add("done")}else{if(!s.missed){s.wrong++;s.levelWrong++;s.missed=true}$("wrong").textContent=s.wrong;$("feedback").textContent="¡Casi! Mira tu cuaderno, busca la pista y prueba otra vez. 💡";$("feedback").className="feedback bad";if(s.levelWrong>=Math.ceil(order[s.level].length/2))$("creeperBox").classList.remove("hidden")}}
 function advance(){if(s.index<order[s.level].length-1){s.index++;render()}else if(s.level<3){s.unlocked=Math.max(s.unlocked,s.level+1);s.level++;s.index=0;s.levelWrong=0;render()}else{$("winBox").classList.remove("hidden")}}
 $("check").onclick=()=>{if($("answer").value!=="")submit($("answer").value)};$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")$("check").click()});
 $("typeBtn").onclick=()=>mode("type");$("choiceBtn").onclick=()=>mode("choice");$("next").onclick=advance;
