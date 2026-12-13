@@ -1,96 +1,95 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>La aventura matemática de Evan</title>
 <style>
-:root{--ink:#182238;--blue:#3157a4;--sky:#e9f3ff;--yellow:#ffd65a;--green:#2e9b68;--red:#df4b4b;--paper:#fffdf7}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(135deg,#dff2ff,#f9f0d7);min-height:100vh}
-.wrap{max-width:980px;margin:auto;padding:18px}.hero{background:linear-gradient(130deg,#263f78,#4779bd);color:white;border-radius:25px;padding:24px;position:relative;overflow:hidden;box-shadow:0 10px 30px #1b37602b}
-.hero:after{content:"✦  ★  ✦";position:absolute;right:20px;top:12px;font-size:42px;opacity:.25}.hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 5px}.hero p{margin:0;opacity:.9}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.pill{background:#ffffff20;border:1px solid #ffffff45;border-radius:99px;padding:8px 13px;font-weight:700}
-.progressbox{background:white;border-radius:18px;padding:14px 17px;margin:15px 0;box-shadow:0 5px 15px #25385b12}.progressline{height:13px;background:#e7edf6;border-radius:99px;overflow:hidden;margin-top:8px}.progressfill{height:100%;width:0;background:linear-gradient(90deg,#56c58d,#b5df62);transition:width .4s}
-.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:15px 0}.level{border:0;border-radius:15px;padding:13px 6px;background:white;color:var(--ink);font-weight:800;box-shadow:0 4px 12px #23344a12;cursor:pointer}.level.active{background:var(--yellow);outline:3px solid #f4b92d}.level:disabled{opacity:.45;cursor:not-allowed}.level small{display:block;font-weight:500;margin-top:3px}
-.card{background:var(--paper);border-radius:23px;padding:clamp(17px,4vw,30px);box-shadow:0 8px 25px #23344a16;margin:14px 0;text-align:center}
-.kicker{font-size:13px;font-weight:900;letter-spacing:1.3px;color:var(--blue);text-transform:uppercase}.question{font-size:clamp(32px,8vw,52px);font-weight:900;margin:22px 0;letter-spacing:1px}.blank{display:inline-block;min-width:62px;border-bottom:5px solid #f0bd37;color:#3157a4}
-.hint{color:#647087;font-size:14px}.mode{display:flex;justify-content:center;gap:8px;margin:15px 0}.mode button,.choices button,.action{border:0;border-radius:12px;padding:12px 17px;font-weight:800;cursor:pointer;font-size:15px}.mode button{background:#e9edf5;color:#33415b}.mode button.selected{background:#3157a4;color:white}
-.answerrow{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.answerrow input{width:150px;max-width:45%;border:2px solid #c9d4e5;border-radius:12px;padding:12px;font-size:22px;text-align:center;font-weight:800}.choices{display:grid;grid-template-columns:repeat(2,minmax(100px,180px));justify-content:center;gap:10px}.choices button{background:#eaf2ff;color:#24477f;border:2px solid transparent;font-size:22px}.choices button:hover{border-color:#3157a4}
-.action{background:var(--green);color:white;margin-top:13px;min-width:150px}.action.secondary{background:#e9edf5;color:#33415b}.feedback{min-height:32px;font-weight:800;margin-top:12px}.good{color:var(--green)}.bad{color:var(--red)}
-.map{display:flex;align-items:center;gap:6px;justify-content:space-between;margin:18px 0 5px;padding:14px;background:#eef5ff;border-radius:16px;overflow:hidden}.track{display:flex;align-items:center;flex:1;gap:3px}.dot{width:14px;height:14px;border-radius:50%;background:#c5d0df;flex-shrink:0}.dot.done{background:#38a875}.runner{font-size:26px;transition:transform .3s}.finish{font-size:27px}
-.hidden{display:none!important}.overlay{position:fixed;inset:0;background:#101827d9;display:flex;align-items:center;justify-content:center;padding:18px;z-index:5}.popup{background:#fffdf7;border-radius:25px;padding:26px;text-align:center;max-width:440px;width:100%;box-shadow:0 20px 60px #0006}.creeper{font-size:92px;line-height:1.2;animation:shake .18s infinite}.boom{font-size:48px;animation:pop .6s ease-out}@keyframes shake{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}@keyframes pop{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.3)}100%{transform:scale(1);opacity:1}}
-.win{font-size:65px}.footer{text-align:center;color:#596780;font-size:12px;padding:12px}
-@media(max-width:560px){.wrap{padding:11px}.levels{gap:6px}.level{font-size:13px;padding:11px 3px}.level small{font-size:10px}.hero{padding:20px}.stats{gap:6px}.pill{font-size:12px;padding:7px 10px}.map{padding:10px}.dot{width:9px;height:9px}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header class="hero">
-  <h1>🚀 La aventura matemática de Evan</h1>
-  <p>Resuelve en tu cuaderno, responde aquí y avanza hasta la meta.</p>
-  <div class="stats"><span class="pill">⭐ Puntos: <b id="points">0</b></span><span class="pill">✅ Correctas: <b id="correct">0</b></span><span class="pill">❌ Intentos malos: <b id="wrong">0</b></span></div>
-</header>
-<section class="progressbox">
-  <b id="progressText">Nivel 1 · Ejercicio 1 de 10</b>
-  <div class="progressline"><div class="progressfill" id="progress"></div></div>
-  <div class="map"><span>🏁</span><div class="track" id="track"></div><span class="runner" id="runner">🏃</span><span class="finish">🏆</span></div>
-</section>
-<nav class="levels" aria-label="Niveles">
- <button class="level active" data-level="0">Nivel 1<small>Fácil</small></button>
- <button class="level" data-level="1" disabled>Nivel 2<small>Medio</small></button>
- <button class="level" data-level="2" disabled>Nivel 3<small>Retador</small></button>
- <button class="level" data-level="3" disabled>Nivel 4<small>¡Experto!</small></button>
-</nav>
-<main class="card">
- <div class="kicker" id="kind">Suma y resta</div>
- <div class="question" id="question">7 + 3 = ?</div>
- <p class="hint">✏️ Primero resuélvelo a mano. Después escribe o selecciona tu respuesta.</p>
- <div class="mode"><button id="typeMode" class="selected">Escribir respuesta</button><button id="choiceMode">Elegir respuesta</button></div>
- <div id="typing" class="answerrow"><input id="answer" type="number" inputmode="numeric" placeholder="¿Cuánto?"><button class="action" id="check">Comprobar</button></div>
- <div id="choosing" class="choices hidden"></div>
- <div class="feedback" id="feedback" aria-live="polite"></div>
- <button class="action secondary hidden" id="next">Siguiente ejercicio →</button>
-</main>
-<div class="footer">Hecho para aprender paso a paso. ¡Lo importante es intentarlo! 💙</div>
-</div>
-<div class="overlay hidden" id="creeperOverlay">
- <div class="popup"><div class="creeper">🟩</div><div class="boom">💥 BOOOOM 💥</div><h2>¡Cuidado, Evan!</h2><p>¡El Creeper explotó! Llegaste a la mitad de respuestas incorrectas en este nivel.</p><p>Respira, revisa tus operaciones y vuelve a intentarlo. 💪</p><button class="action" id="retry">Intentar de nuevo</button></div>
-</div>
-<div class="overlay hidden" id="winOverlay">
- <div class="popup"><div class="win">🏆🎉</div><h1>¡FELICIDADES EVAN!</h1><p>¡Completaste los 4 niveles de la aventura matemática!</p><p>¡Eres un campeón de las matemáticas! ⭐</p><button class="action" id="restart">Jugar otra vez</button></div>
-</div>
+:root{--ink:#19243a;--blue:#3157a4;--green:#299866;--red:#d94b4b;--yellow:#ffd65a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#dff2ff,#fff1d2);font-family:system-ui,Arial,sans-serif;color:var(--ink)}
+.wrap{max-width:850px;margin:auto;padding:14px}.hero{background:linear-gradient(130deg,#263f78,#4779bd);color:white;padding:22px;border-radius:22px}
+h1{margin:0;font-size:clamp(26px,6vw,40px)}.hero p{margin:6px 0 0}.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.pill{background:#ffffff25;border:1px solid #ffffff50;border-radius:30px;padding:7px 12px;font-weight:700;font-size:14px}
+.panel,.game{background:#fff;border-radius:20px;padding:16px;margin-top:14px;box-shadow:0 5px 20px #22334a12}.bar{height:12px;background:#e7edf6;border-radius:20px;overflow:hidden;margin-top:8px}.fill{height:100%;width:0;background:linear-gradient(90deg,#4bbd85,#c0dc54);transition:width .3s}
+.path{display:flex;align-items:center;gap:4px;margin-top:12px}.dots{display:flex;gap:4px;flex:1}.dot{height:11px;width:11px;border-radius:50%;background:#cbd4e1}.dot.done{background:#39a875}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:13px}.lvl{border:0;border-radius:12px;padding:11px 3px;background:white;font-weight:800;color:#26344c}.lvl.active{background:var(--yellow);outline:2px solid #e5b638}.lvl:disabled{opacity:.4}
+.kicker{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--blue);font-weight:900;text-align:center}.q{font-size:clamp(30px,8vw,48px);font-weight:900;text-align:center;margin:20px 0;white-space:pre-line}.hint{text-align:center;color:#69758b;font-size:14px}
+.modes{display:flex;justify-content:center;gap:8px;margin:14px 0}.modes button,.choices button,.action{border:0;border-radius:12px;padding:12px 15px;font-weight:800;font-size:15px}.modes button{background:#e9edf5;color:#34425b}.modes .sel{background:var(--blue);color:white}
+.entry{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.entry input{width:145px;max-width:45%;padding:12px;border:2px solid #cbd5e3;border-radius:12px;font-size:22px;text-align:center;font-weight:800}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(100px,170px));justify-content:center;gap:9px}.choices button{font-size:22px;background:#eaf2ff;color:#24477f;border:2px solid transparent}.choices button:active{border-color:var(--blue)}
+.action{background:var(--green);color:white;cursor:pointer}.secondary{background:#e9edf5;color:#33415b}.feedback{text-align:center;min-height:32px;font-weight:800;margin-top:12px}.good{color:var(--green)}.bad{color:var(--red)}.hidden{display:none!important}
+.overlay{position:fixed;inset:0;background:#101827dc;display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}.popup{background:#fffdf7;border-radius:24px;padding:25px;text-align:center;max-width:420px;width:100%}.creeper{font-size:88px;animation:shake .18s infinite}.boom{font-size:44px;animation:pop .5s}@keyframes shake{50%{transform:rotate(5deg)}}@keyframes pop{0%{transform:scale(.2)}80%{transform:scale(1.2)}100%{transform:scale(1)}}
+.footer{text-align:center;color:#647087;font-size:12px;padding:14px}.note{font-size:13px;color:#68758a;text-align:center}
+@media(max-width:500px){.wrap{padding:10px}.hero{padding:18px}.lvl{font-size:12px}.pill{font-size:12px}}
+</style></head>
+<body><div class="wrap">
+<header class="hero"><h1>🚀 La aventura matemática de Evan</h1><p>Resuelve primero en tu cuaderno. ¡Después demuestra lo que sabes!</p>
+<div class="stats"><span class="pill">⭐ Puntos: <b id="points">0</b></span><span class="pill">✅ Correctas: <b id="correct">0</b></span><span class="pill">❌ Incorrectas: <b id="wrong">0</b></span></div></header>
+<section class="panel"><b id="progressText">Nivel 1 · Ejercicio 1</b><div class="bar"><div class="fill" id="progress"></div></div><div class="path">🏁 <div class="dots" id="dots"></div> 🏆</div></section>
+<nav class="levels"><button class="lvl active" data-l="0">Nivel 1<small><br>Fácil</small></button><button class="lvl" data-l="1" disabled>Nivel 2<small><br>Patrones</small></button><button class="lvl" data-l="2" disabled>Nivel 3<small><br>Operaciones</small></button><button class="lvl" data-l="3" disabled>Nivel 4<small><br>Experto</small></button></nav>
+<main class="game"><div class="kicker" id="kind"></div><div class="q" id="question"></div><p class="hint">✏️ Haz la operación a mano y luego responde aquí.</p>
+<div class="modes"><button id="typeBtn" class="sel">Escribir</button><button id="choiceBtn">Seleccionar</button></div>
+<div class="entry" id="entry"><input id="answer" type="number" inputmode="numeric" placeholder="Respuesta"><button class="action" id="check">Comprobar</button></div>
+<div class="choices hidden" id="choices"></div><div class="feedback" id="feedback" aria-live="polite"></div>
+<button class="action secondary hidden" id="next">Siguiente ejercicio →</button></main>
+<div class="footer">¡Paso a paso hasta la meta, Evan! 💙</div></div>
+<div class="overlay hidden" id="creeperBox"><div class="popup"><div class="creeper">🟩</div><div class="boom">💥 BOOOOM 💥</div><h2>¡Cuidado, Evan!</h2><p>El Creeper explotó porque hubo 5 ejercicios incorrectos en este nivel.</p><p>¡Puedes volver a intentarlo! 💪</p><button class="action" id="retry">Reintentar nivel</button></div></div>
+<div class="overlay hidden" id="winBox"><div class="popup"><div style="font-size:65px">🏆🎉</div><h1 style="color:#3157a4">¡FELICIDADES EVAN!</h1><p>¡Completaste los cuatro niveles!</p><button class="action" id="restart">Jugar otra vez</button></div></div>
 <script>
 const $=id=>document.getElementById(id);
+const q=(text,ans,kind)=>({text,ans,kind});
 const levels=[
- {name:"Nivel 1 · Fácil",make:()=>{let a=r(1,10),b=r(1,10),op=Math.random()<.65?"+":"-";if(op==="-"&&b>a)[a,b]=[b,a];return q(`${a} ${op} ${b}`,op==="+"?a+b:a-b,"Suma y resta");}},
- {name:"Nivel 2 · Medio",make:()=>{let t=r(0,3);if(t===0){let a=r(2,12),b=r(1,9),c=r(1,6);return q(`${a} + ${b} - ${c}`,a+b-c,"Operaciones combinadas");}if(t===1){let a=r(1,9),ans=r(3,12);return q(`${a} + □ = ${a+ans}`,ans,"Encuentra el número que falta");}if(t===2){let a=r(5,14),b=r(1,5);let c=r(1,5);return q(`${a} - ${b} + ${c}`,a-b+c,"Resuelve paso a paso");}let a=r(4,12);return q(`${a} + ${14-a}`,14,"Completa la suma");}},
- {name:"Nivel 3 · Retador",make:()=>{let t=r(0,3);if(t===0){let a=r(20,89),b=r(10,99);return q(`${a} + ${b}`,a+b,"Suma de dos cifras");}if(t===1){let a=r(30,99),b=r(10,a-1);return q(`${a} − ${b}`,a-b,"Resta de dos cifras");}if(t===2){let a=r(20,90);return q(`¿Qué número va antes de ${a}?`,a-1,"Número anterior");}let a=r(20,90);return q(`¿Qué número va después de ${a}?`,a+1,"Número siguiente");}},
- {name:"Nivel 4 · Experto",make:()=>{let t=r(0,4);if(t===0){let a=r(100,799),b=r(100,899);return q(`${a} + ${b}`,a+b,"Suma con centenas");}if(t===1){let a=r(300,999),b=r(100,a-1);return q(`${a} − ${b}`,a-b,"Resta con centenas");}if(t===2){let a=r(10,20),b=r(1,9),c=r(1,8);let d=r(1,5);return q(`${a} + ${b} − ${c} + ${d}`,a+b-c+d,"Operaciones combinadas");}if(t===3){let a=r(1,9),b=r(1,9),sum=a+b;return q(`□ + ${a} = ${sum}`,b,"Sumando desconocido");}let n=r(200,900);n=Math.floor(n/50)*50;return q(`Completa: ${n} − 50 = ?`,n-50,"Cuenta de 50 en 50");}}
+ {name:"Sumandos que faltan",items:[
+ q("5 + □ = 14",9,"Completa el sumando"),q("8 + □ = 14",6,"Completa el sumando"),q("2 + □ = 14",12,"Completa el sumando"),
+ q("□ + 7 = 14",7,"Completa el sumando"),q("□ + 9 = 14",5,"Completa el sumando"),q("□ + 4 = 14",10,"Completa el sumando"),
+ q("5 + □ = 12",7,"Completa el sumando"),q("□ + 8 = 11",3,"Completa el sumando"),q("3 + □ = 14",11,"Completa el sumando"),
+ q("□ + 7 = 13",6,"Completa el sumando"),q("2 + □ = 10",8,"Completa el sumando"),q("□ + 9 = 13",4,"Completa el sumando"),
+ q("4 + □ = 10",6,"Completa el sumando"),q("□ + 6 = 14",8,"Completa el sumando"),q("1 + □ = 12",11,"Completa el sumando"),
+ q("3 + □ = 15",12,"Completa el sumando"),q("9 + □ = 15",6,"Completa el sumando"),q("4 + □ = 15",11,"Completa el sumando"),
+ q("13 + □ = 15",2,"Completa el sumando"),q("14 + □ = 15",1,"Completa el sumando"),q("5 + □ = 15",10,"Completa el sumando"),q("7 + □ = 15",8,"Completa el sumando")]},
+ {name:"Patrones y tablas",items:[
+ q("6 + □ = 12",6,"Tabla de sumas · regla +6"),q("1 + □ = 7",6,"Tabla de sumas · regla +6"),q("□ + 6 = 10",4,"Tabla de sumas · regla +6"),q("7 + □ = 13",6,"Tabla de sumas · regla +6"),
+ q("10 − □ = 5",5,"Tabla de diferencias · regla −5"),q("12 − □ = 7",5,"Tabla de diferencias · regla −5"),q("8 − □ = 3",5,"Tabla de diferencias · regla −5"),q("□ − 5 = 4",9,"Tabla de diferencias · regla −5"),
+ q("8 + □ = 14",6,"Tabla de sumas · regla +6"),q("6 + □ = 12",6,"Tabla de sumas · regla +6"),q("5 + □ = 11",6,"Tabla de sumas · regla +6"),q("7 + □ = 13",6,"Tabla de sumas · regla +6"),
+ q("12 − □ = 9",3,"Tabla de diferencias · regla −3"),q("14 − □ = 11",3,"Tabla de diferencias · regla −3"),q("10 − □ = 7",3,"Tabla de diferencias · regla −3"),q("3 − □ = 0",3,"Tabla de diferencias · regla −3")]},
+ {name:"Operaciones combinadas",items:[
+ q("7 + 3 + 1",11,"Suma y resta"),q("4 + 9 − 7",6,"Suma y resta"),q("6 + 4 − 2",8,"Suma y resta"),
+ q("11 − 3 + 1",9,"Suma y resta"),q("8 + 6 − 3",11,"Suma y resta"),q("3 + 6 + 2",11,"Suma y resta"),
+ q("7 − 3 + 6",10,"Suma y resta"),q("10 − 3 + 7",14,"Suma y resta"),q("9 + 5 − 1",13,"Suma y resta"),
+ q("6 + 3 − 4 − 2",3,"Operaciones combinadas"),q("1 + 9 + 4 − 7",7,"Operaciones combinadas"),q("10 − 2 + 3 + 1",12,"Operaciones combinadas"),q("13 − 7 + 3 − 1",8,"Operaciones combinadas"),
+ q("3 + 4 − 3",4,"Operaciones combinadas"),q("12 − 4 − 6",2,"Operaciones combinadas"),q("2 + 6 − 7",1,"Operaciones combinadas"),
+ q("6 + 6 − 6",6,"Operaciones combinadas"),q("14 − 8 − 2",4,"Operaciones combinadas"),q("7 + 4 − 9",2,"Operaciones combinadas"),
+ q("2 + 8 − 4",6,"Operaciones combinadas"),q("5 + 10 − 2",13,"Operaciones combinadas"),q("8 − 3 + 10",15,"Operaciones combinadas"),
+ q("2 − 1 + 8",9,"Operaciones combinadas"),q("11 − 6 − 4",1,"Operaciones combinadas"),q("14 − 6 + 5",13,"Operaciones combinadas")]},
+ {name:"Números y sumas grandes",items:[
+ q("Número anterior a 338",336,"De 2 en 2"),q("Número siguiente a 338",340,"De 2 en 2"),
+ q("Número anterior a 825",823,"De 2 en 2"),q("Número siguiente a 825",827,"De 2 en 2"),
+ q("Número anterior a 620",618,"De 2 en 2"),q("Número siguiente a 620",622,"De 2 en 2"),
+ q("Número anterior a 159",157,"De 2 en 2"),q("Número siguiente a 159",161,"De 2 en 2"),
+ q("Número anterior a 100, contando de 50 en 50",50,"De 50 en 50"),q("Número siguiente a 100, contando de 50 en 50",150,"De 50 en 50"),
+ q("Número anterior a 250, contando de 50 en 50",200,"De 50 en 50"),q("Número siguiente a 250, contando de 50 en 50",300,"De 50 en 50"),
+ q("Número anterior a 800, contando de 50 en 50",750,"De 50 en 50"),q("Número siguiente a 800, contando de 50 en 50",850,"De 50 en 50"),
+ q("675 + 136",811,"Suma con llevadas"),q("135 + 789",924,"Suma con llevadas"),q("358 + 245",603,"Suma con llevadas"),q("765 + 167",932,"Suma con llevadas")]},
 ];
-function r(a,b){return Math.floor(Math.random()*(b-a+1))+a}
-function q(text,ans,kind,opts=null,custom=false){return {text,ans,kind,opts,custom}}
-let state={level:0,index:0,points:0,correct:0,wrong:0,levelWrong:0,levelCorrect:0,question:null,answered:false,questionWrong:false,unlocked:0,mode:"type"};
-function newQuestion(){state.question=levels[state.level].make();state.answered=false;state.questionWrong=false;render()}
+let s={level:0,index:0,points:0,correct:0,wrong:0,levelWrong:0,unlocked:0,mode:"type",answered:false,missed:false};
+function shuffledCopy(a){return [...a].sort(()=>Math.random()-.5)}
+let order=levels.map(l=>shuffledCopy(l.items));
 function render(){
- const qn=state.question;$("kind").textContent=qn.kind;$("question").textContent=qn.text;
- $("progressText").textContent=`Nivel ${state.level+1} · Ejercicio ${state.index+1} de 10`;
- $("progress").style.width=((state.index/10)*100)+"%";
- $("points").textContent=state.points;$("correct").textContent=state.correct;$("wrong").textContent=state.wrong;
- $("track").innerHTML=Array.from({length:10},(_,i)=>`<span class="dot ${i<state.index?'done':''}"></span>`).join("");
- $("runner").style.transform=`translateX(${Math.min(100,state.index*9)}px)`;
- document.querySelectorAll(".level").forEach((b,i)=>{b.classList.toggle("active",i===state.level);b.disabled=i>state.unlocked});
+ let item=order[s.level][s.index];s.answered=false;s.missed=false;
+ $("kind").textContent=item.kind;$("question").textContent=item.text;$("progressText").textContent=`Nivel ${s.level+1} · Ejercicio ${s.index+1} de ${order[s.level].length}`;
+ $("progress").style.width=(s.index/order[s.level].length*100)+"%";
+ $("dots").innerHTML=order[s.level].map((_,i)=>`<i class="dot ${i<s.index?'done':''}"></i>`).join("");
+ $("points").textContent=s.points;$("correct").textContent=s.correct;$("wrong").textContent=s.wrong;
+ document.querySelectorAll(".lvl").forEach((b,i)=>{b.classList.toggle("active",i===s.level);b.disabled=i>s.unlocked});
  $("feedback").textContent="";$("feedback").className="feedback";$("next").classList.add("hidden");$("check").disabled=false;$("answer").value="";
  makeChoices();
 }
-function makeChoices(){let qn=state.question, vals=new Set([qn.ans]);while(vals.size<4){let d=r(-8,8);if(d!==0)vals.add(Math.max(0,qn.ans+d));}let arr=[...vals].sort(()=>Math.random()-.5);$("choosing").innerHTML="";arr.forEach(v=>{let b=document.createElement("button");b.textContent=v;b.onclick=()=>submit(v);$("choosing").appendChild(b)});}
-function setMode(mode){state.mode=mode;$("typing").classList.toggle("hidden",mode!=="type");$("choosing").classList.toggle("hidden",mode!=="choice");$("typeMode").classList.toggle("selected",mode==="type");$("choiceMode").classList.toggle("selected",mode==="choice")}
-function submit(value){if(state.answered)return;if(value===""||!Number.isFinite(Number(value)))return;let n=Number(value);if(n===state.question.ans){state.answered=true;state.points+=10;state.correct++;state.levelCorrect++;$("feedback").textContent="¡Muy bien! 🎉 Respuesta correcta."; $("feedback").className="feedback good";$("check").disabled=true;$("next").classList.remove("hidden");$("progress").style.width=(((state.index+1)/10)*100)+"%";$("track").children[state.index]?.classList.add("done");$("runner").textContent="🏃‍♂️";$("runner").style.transform=`translateX(${(state.index+1)*9}px)`;$("points").textContent=state.points;$("correct").textContent=state.correct; }else{if(!state.questionWrong){state.wrong++;state.levelWrong++;state.questionWrong=true;}$("wrong").textContent=state.wrong;$("feedback").textContent="Casi… revisa tu operación e inténtalo otra vez. 💡";$("feedback").className="feedback bad";if(state.levelWrong>=5){$("creeperOverlay").classList.remove("hidden");}}}
-function advance(){if(state.index<9){state.index++;newQuestion();}else if(state.level<3){state.unlocked=Math.max(state.unlocked,state.level+1);state.level++;state.index=0;state.levelWrong=0;state.levelCorrect=0;newQuestion();}else{$("winOverlay").classList.remove("hidden");}}
-$("check").onclick=()=>$("answer").value!==""&&submit($("answer").value);
-$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")$("check").click()});
-$("next").onclick=advance;$("typeMode").onclick=()=>setMode("type");$("choiceMode").onclick=()=>setMode("choice");
-$("retry").onclick=()=>{state.levelWrong=0;state.index=0;state.levelCorrect=0;$("creeperOverlay").classList.add("hidden");newQuestion()};
-$("restart").onclick=()=>{state={level:0,index:0,points:0,correct:0,wrong:0,levelWrong:0,levelCorrect:0,question:null,answered:false,questionWrong:false,unlocked:0,mode:"type"};$("winOverlay").classList.add("hidden");setMode("type");newQuestion()};
-document.querySelectorAll(".level").forEach(b=>b.onclick=()=>{let i=Number(b.dataset.level);if(i<=state.unlocked){state.level=i;state.index=0;state.levelWrong=0;newQuestion()}});
-newQuestion();
-</script>
-</body></html>
+function makeChoices(){let ans=order[s.level][s.index].ans,vals=new Set([ans]);while(vals.size<4){let v=ans+Math.floor(Math.random()*13)-6;if(v>=0&&v!==ans)vals.add(v)}let arr=[...vals].sort(()=>Math.random()-.5);$("choices").innerHTML="";arr.forEach(v=>{let b=document.createElement("button");b.textContent=v;b.onclick=()=>submit(v);$("choices").appendChild(b)})}
+function mode(m){s.mode=m;$("entry").classList.toggle("hidden",m!=="type");$("choices").classList.toggle("hidden",m!=="choice");$("typeBtn").classList.toggle("sel",m==="type");$("choiceBtn").classList.toggle("sel",m==="choice")}
+function submit(v){if(s.answered||v===""||!Number.isFinite(Number(v)))return;let ans=order[s.level][s.index].ans;if(Number(v)===ans){s.answered=true;s.points+=10;s.correct++;$("feedback").textContent="¡Correcto, Evan! ⭐ +10 puntos";$("feedback").className="feedback good";$("check").disabled=true;$("next").classList.remove("hidden");$("points").textContent=s.points;$("correct").textContent=s.correct;$("progress").style.width=((s.index+1)/order[s.level].length*100)+"%";$("dots").children[s.index]?.classList.add("done")}else{if(!s.missed){s.wrong++;s.levelWrong++;s.missed=true}$("wrong").textContent=s.wrong;$("feedback").textContent="¡Inténtalo otra vez! Revisa tu cuaderno. 💡";$("feedback").className="feedback bad";if(s.levelWrong>=5)$("creeperBox").classList.remove("hidden")}}
+function advance(){if(s.index<order[s.level].length-1){s.index++;render()}else if(s.level<3){s.unlocked=Math.max(s.unlocked,s.level+1);s.level++;s.index=0;s.levelWrong=0;render()}else{$("winBox").classList.remove("hidden")}}
+$("check").onclick=()=>{if($("answer").value!=="")submit($("answer").value)};$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")$("check").click()});
+$("typeBtn").onclick=()=>mode("type");$("choiceBtn").onclick=()=>mode("choice");$("next").onclick=advance;
+$("retry").onclick=()=>{s.levelWrong=0;s.index=0;order[s.level]=shuffledCopy(levels[s.level].items);$("creeperBox").classList.add("hidden");render()};
+$("restart").onclick=()=>{s={level:0,index:0,points:0,correct:0,wrong:0,levelWrong:0,unlocked:0,mode:"type",answered:false,missed:false};order=levels.map(l=>shuffledCopy(l.items));$("winBox").classList.add("hidden");mode("type");render()};
+document.querySelectorAll(".lvl").forEach(b=>b.onclick=()=>{let i=+b.dataset.l;if(i<=s.unlocked){s.level=i;s.index=0;s.levelWrong=0;render()}});
+render();
+</script></body></html>
